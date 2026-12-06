@@ -1,5 +1,41 @@
 # hwpx-form-filler
 
+**English** · [한국어](#한국어)
+
+A tiny Python script that fills table cells in Korean Hangul (`.hwpx`) application forms from a single JSON file.
+
+Many Korean contests and public offices still ask for forms in Hangul format, where you type values into the empty cell next to each label. This tool lets you fill them without the Hangul word processor, which helps a lot when you fill the same form again and again.
+
+- No third-party packages (Python 3.8+).
+- Keeps the original fonts and table layout.
+- Supports `.hwpx` only. Convert an old `.hwp` file with Hangul's "Save as → hwpx" first.
+
+## Usage
+
+```bash
+python hwpx_fill.py dump form.hwpx                    # list cells with index and text
+python hwpx_fill.py fill form.hwpx filled.hwpx spec.json
+```
+
+In most forms, **the cell right after a label is the value cell**. See [`examples/spec.example.json`](examples/spec.example.json).
+
+| key | meaning |
+|---|---|
+| `label` | text the target cell starts with |
+| `lines` | content to write; one item = one paragraph |
+| `offset` | how many cells after the label (default 1; 0 = the label cell itself) |
+| `nth` | which match to use when the same label appears more than once (0-based) |
+| `para_style`, `char_style` | paragraph / character style IDs (leave empty to keep the cell's own style) |
+| `replace` | plain text replacement, e.g. checkbox `□` → `■` or date blanks |
+
+Always open the result in Hangul once to check it. Line layout is recalculated when Hangul opens the file. Do not commit JSON or output files that contain personal data.
+
+License: MIT
+
+---
+
+## 한국어
+
 한글(.hwpx) 신청서·서식의 표 칸을 JSON 한 장으로 채우는 작은 파이썬 스크립트입니다.
 
 공모전 참가신청서나 관공서 서식처럼 「칸 이름 옆 빈칸에 값을 넣는」 문서를 매번 손으로 채우는 일이 번거로워서 만들었습니다. 한글 프로그램 없이도 채울 수 있고, 같은 서식을 여러 번 채울 때 특히 편합니다.
