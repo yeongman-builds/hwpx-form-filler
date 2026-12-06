@@ -1,0 +1,4 @@
+*.hwpx
+*.hwp
+spec.json
+__pycache__/
