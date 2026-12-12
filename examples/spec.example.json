@@ -1,13 +1,14 @@
 {
+  "_example": "Fictional example only; not real applicant data. 가상 예시이며 실제 신청인 정보가 아닙니다.",
   "fills": [
     {"label": "성명", "lines": ["홍길동"]},
-    {"label": "생년월일", "lines": ["2000.01.01"]},
+    {"label": "생년월일", "lines": ["2099.01.01"]},
     {"label": "제목", "lines": ["예시 제목"], "para_style": "34"},
     {"label": "(300자", "offset": 0, "lines": ["안내문이 들어 있던 칸은 offset 0으로 그 칸 자체를 바꿉니다."]},
-    {"label": "생년월일", "nth": 1, "lines": ["2000.01.01"]}
+    {"label": "생년월일", "nth": 1, "lines": ["2099.02.01"]}
   ],
   "replace": [
     ["□ 동의함", "■ 동의함", 1],
-    ["2026년    월    일", "2026년  1월  1일", 1]
+    ["2099년    월    일", "2099년  1월  1일", 1]
   ]
 }
